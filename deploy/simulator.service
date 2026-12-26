@@ -1,0 +1,18 @@
+[Unit]
+Description=Phishing Inbox Simulator
+After=network.target
+
+[Service]
+User=simulator
+WorkingDirectory=/opt/simulator
+EnvironmentFile=/etc/simulator.env
+ExecStart=/opt/simulator/.venv/bin/gunicorn --workers 2 --bind 127.0.0.1:8000 "app:create_app()"
+Restart=on-failure
+StateDirectory=simulator
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

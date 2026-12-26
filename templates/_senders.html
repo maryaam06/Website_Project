@@ -1,0 +1,6 @@
+<ul class="senders">
+  {% for name, domain, note in senders %}
+  <li><strong>{{ name }}</strong> <code>{{ domain }}</code> <span>{{ note }}</span></li>
+  {% endfor %}
+</ul>
+<p>Your boss is {{ boss }}.</p>

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Start{% endblock %}
+{% block content %}
+<h1>Can you spot the scams?</h1>
+<p>You work at a company called Northvale. There are 12 emails in your inbox. For each one, decide
+  whether it is <strong>safe</strong> or should be <strong>reported</strong>. It takes about 5 minutes.</p>
+<h2>Who you normally hear from</h2>
+{% include "_senders.html" %}
+<h2>What is saved</h2>
+<p>Your choices and the time you made them, under a random number. Your name and email are never asked for.
+  The results are used in a student project about which scams fool people. Every company here is made up.</p>
+{% if playing %}
+<p><a class="button" href="{{ url_for('inbox') }}">Continue your game</a></p>
+{% else %}
+<form method="post" action="{{ url_for('begin') }}"><button>Open the inbox</button></form>
+{% endif %}
+{% endblock %}

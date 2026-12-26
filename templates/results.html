@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Your score{% endblock %}
+{% block content %}
+<h1>You got {{ score }} out of {{ total }}</h1>
+{% if fooled %}
+<h2>Scams that fooled you</h2>
+<ul>{% for e in fooled %}<li><a href="{{ url_for('show_email', email_id=e.id) }}">{{ e.subject }}</a> ({{ e.trick }})</li>{% endfor %}</ul>
+{% endif %}
+{% if false_alarms %}
+<h2>Real emails you reported</h2>
+<ul>{% for e in false_alarms %}<li><a href="{{ url_for('show_email', email_id=e.id) }}">{{ e.subject }}</a></li>{% endfor %}</ul>
+{% endif %}
+{% if score == total %}<p>You caught every scam and trusted every real email.</p>{% endif %}
+<h2>Three checks for real life</h2>
+<ol>
+  <li>Read the end of the sender's domain, not the display name.</li>
+  <li>Look at where a link goes before you open it.</li>
+  <li>If a message asks for money, codes or details, check with the person another way.</li>
+</ol>
+<p>Thanks for playing. Your answers are saved, so you can close this page.</p>
+{% endblock %}

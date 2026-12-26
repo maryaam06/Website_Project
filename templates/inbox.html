@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Inbox{% endblock %}
+{% block content %}
+<h1>Inbox</h1>
+<p>{{ choices|length }} of {{ emails|length }} answered</p>
+<ul class="inbox">
+  {% for email in emails %}
+  {% set choice = choices.get(email.id) %}
+  <li {% if choice %}class="done"{% endif %}>
+    <a href="{{ url_for('show_email', email_id=email.id) }}">
+      <span class="from">{{ email.sender }}</span>
+      <span class="subject">{{ email.subject }}</span>
+      {% if choice %}<span class="mark">{{ "Correct" if is_correct(email, choice) else "Wrong" }}</span>{% endif %}
+    </a>
+  </li>
+  {% endfor %}
+</ul>
+{% if choices|length == emails|length %}
+<p><a class="button" href="{{ url_for('results') }}">See your score</a></p>
+{% endif %}
+{% endblock %}

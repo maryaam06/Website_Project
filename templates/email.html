@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}{{ email.subject }}{% endblock %}
+{% block content %}
+<p><a href="{{ url_for('inbox') }}">Back to inbox</a></p>
+<article>
+  <h1>{{ email.subject }}</h1>
+  <p class="meta"><strong>{{ email.sender }}</strong> &lt;{{ email.address }}&gt;</p>
+  <div class="body">{{ email.body }}</div>
+  {% if email.link %}
+  <p><span class="fake-button">{{ email.button }}</span></p>
+  <p class="meta">This button goes to: <code>{{ email.link }}</code></p>
+  {% endif %}
+</article>
+{% if choice %}
+<section class="feedback {{ 'right' if correct else 'wrong' }}">
+  <h2>{{ "Correct" if correct else "Not quite" }}: this email is {{ "a scam" if email.is_scam else "real" }}</h2>
+  <p>You chose {{ "Safe" if choice == "safe" else "Report" }}.
+    {% if email.trick %}The trick was <strong>{{ email.trick }}</strong>.{% endif %}</p>
+  <ul>{% for clue in email.clues %}<li>{{ clue }}</li>{% endfor %}</ul>
+</section>
+{% if finished %}
+<a class="button" href="{{ url_for('results') }}">See your score</a>
+{% else %}
+<a class="button" href="{{ url_for('inbox') }}">Next email</a>
+{% endif %}
+{% else %}
+<form method="post" class="choices">
+  <button name="choice" value="safe">Safe</button>
+  <button name="choice" value="report">Report</button>
+</form>
+<details><summary>Who do I normally hear from?</summary>{% include "_senders.html" %}</details>
+{% endif %}
+{% endblock %}
